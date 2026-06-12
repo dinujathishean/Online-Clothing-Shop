@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StyleHub — A modern online clothing shop. Browse men's, women's, and accessory collections with a smooth shopping experience." />
+  <meta name="author" content="Dinuja Thishean" />
+  <meta property="og:title" content="StyleHub | Online Clothing Shop" />
+  <meta property="og:description" content="Browse trendy clothing collections. Filter by category, add to cart, and shop with ease." />
+  <title>StyleHub — Online Clothing Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="#"><i class="fa-solid fa-shirt"></i> StyleHub</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-tag">New Season Collection</p>
+          <h1>Wear Your Confidence</h1>
+          <p class="hero-desc">Discover quality clothing for every occasion — casual, formal, and streetwear styles at fair prices.</p>
+          <a class="btn btn-primary" href="#shop">Shop Now</a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card hero-card--1"></div>
+          <div class="hero-card hero-card--2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop" id="shop">
+      <div class="container">
+        <div class="shop-head">
+          <h2>Our Collection</h2>
+          <div class="filters" role="tablist" aria-label="Product categories">
+            <button class="filter active" data-filter="all" type="button">All</button>
+            <button class="filter" data-filter="men" type="button">Men</button>
+            <button class="filter" data-filter="women" type="button">Women</button>
+            <button class="filter" data-filter="accessories" type="button">Accessories</button>
+          </div>
+        </div>
+        <div class="products" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section class="about section-gray" id="about">
+      <div class="container about-grid">
+        <div>
+          <h2>About StyleHub</h2>
+          <p>StyleHub is a demo online clothing store built as a front-end e-commerce project. It showcases product browsing, category filtering, and a persistent shopping cart — ready to connect to a backend API in the future.</p>
+        </div>
+        <div class="features">
+          <div class="feature"><i class="fa-solid fa-truck"></i><span>Fast Delivery</span></div>
+          <div class="feature"><i class="fa-solid fa-rotate-left"></i><span>Easy Returns</span></div>
+          <div class="feature"><i class="fa-solid fa-lock"></i><span>Secure Checkout</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+        <h2>Get in Touch</h2>
+        <p>Questions about orders or products? Reach out anytime.</p>
+        <a class="btn btn-outline" href="mailto:dinujathishean@gmail.com">dinujathishean@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> StyleHub · Built by <a href="https://github.com/dinujathishean" target="_blank" rel="noopener">Dinuja Thishean</a></p>
+      <p class="footer-note">Demo project — no real payments processed.</p>
+    </div>
+  </footer>
+
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" hidden>
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="cart-close" id="cartClose" type="button" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">LKR 0</strong></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn" type="button">Checkout (Demo)</button>
+    </div>
+  </aside>
+  <div class="cart-overlay" id="cartOverlay" hidden></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
